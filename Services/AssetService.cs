@@ -26,10 +26,30 @@ public class AssetService
                 await context.Offices.ToListAsync());
     }
 
-    public async Task<bool> SerialExistsAsync(string serial)
+    public async Task<bool> SerialExistsAsync(string serial, int excludeId = 0)
     {
         using var context = new AppDbContext();
-        return await context.Assets.AnyAsync(a => a.SerialNumber == serial);
+        return await context.Assets.AnyAsync(a => a.SerialNumber == serial && a.Id != excludeId);
+    }
+
+    public async Task<Asset?> GetByIdAsync(int id)
+    {
+        using var context = new AppDbContext();
+        return await context.Assets.FindAsync(id);
+    }
+
+    public async Task UpdateAsync(Asset asset)
+    {
+        using var context = new AppDbContext();
+        context.Assets.Update(asset);
+        await context.SaveChangesAsync();
+    }
+
+    public async Task DeleteAsync(Asset asset)
+    {
+        using var context = new AppDbContext();
+        context.Assets.Remove(asset);
+        await context.SaveChangesAsync();
     }
 
     public async Task AddAsync(AssetType type, string model, string serial, DateOnly purchased,
