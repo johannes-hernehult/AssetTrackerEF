@@ -64,16 +64,22 @@ public class AppDbContext : DbContext
             new Brand { Id = 1, Name = "Lenovo" },
             new Brand { Id = 2, Name = "Apple" },
             new Brand { Id = 3, Name = "Asus" },
-            new Brand { Id = 4, Name = "Samsung" });
+            new Brand { Id = 4, Name = "Samsung" },
+            new Brand { Id = 5, Name = "HP" });
 
         model.Entity<AssetType>().HasData(
             new AssetType { Id = 1, Name = "Laptop", Category = AssetCategory.Computer },
             new AssetType { Id = 2, Name = "Desktop", Category = AssetCategory.Computer },
             new AssetType { Id = 3, Name = "Phone", Category = AssetCategory.Mobile },
-            new AssetType { Id = 4, Name = "Tablet", Category = AssetCategory.Mobile });
+            new AssetType { Id = 4, Name = "Tablet", Category = AssetCategory.Mobile },
+            new AssetType { Id = 5, Name = "Printer", Category = AssetCategory.Office },
+            new AssetType { Id = 6, Name = "Monitor", Category = AssetCategory.Office },
+            new AssetType { Id = 7, Name = "Other", Category = AssetCategory.Office });
+        
 
         var assets = SeedData.Assets();
         model.Entity<ComputerAsset>().HasData(assets.OfType<ComputerAsset>());
         model.Entity<MobileAsset>().HasData(assets.OfType<MobileAsset>());
+        model.Entity<OfficeAsset>().HasData(assets.OfType<OfficeAsset>());
     }
 }
