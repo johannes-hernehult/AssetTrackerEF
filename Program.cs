@@ -8,7 +8,7 @@ while (true)
     Console.Clear();
     Menu.Render();
     var choice = Console.ReadLine();
-    if (choice == "3") break;
+    if (choice == "5") break;
     Console.Clear();
 
     try
@@ -17,6 +17,8 @@ while (true)
         {
             case "1": await AddAssetView.ShowAsync(service); break;
             case "2": await ListAssetsView.ShowAsync(service); break;
+            case "3": await UpdateAssetView.ShowAsync(service); break;
+            case "4": await DeleteAssetView.ShowAsync(service); break;
             default: Console.WriteLine("Invalid choice."); break;
         }
     }
