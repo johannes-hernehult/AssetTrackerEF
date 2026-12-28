@@ -54,4 +54,55 @@ public static class Input
             Console.WriteLine("Invalid choice.");
         }
     }
+
+    public static int Number(string prompt)
+    {
+        while (true)
+        {
+            if (int.TryParse(Text(prompt), out var n)) return n;
+            Console.WriteLine("Enter a whole number.");
+        }
+    }
+
+    public static string Keep(string prompt, string current) =>
+        Optional($"{prompt} [{current}]") ?? current;
+
+    public static decimal Keep(string prompt, decimal current)
+    {
+        while (true)
+        {
+            var text = Optional($"{prompt} [{current.ToString("0.##", CultureInfo.InvariantCulture)}]");
+            if (text is null) return current;
+            if (decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var value)
+                && value > 0 && value <= 1_000_000) return value;
+            Console.WriteLine("Invalid price.");
+        }
+    }
+
+    public static DateOnly Keep(string prompt, DateOnly current)
+    {
+        while (true)
+        {
+            var text = Optional($"{prompt} [{current:yyyy-MM-dd}]");
+            if (text is null) return current;
+            if (DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var date)) return date;
+            Console.WriteLine("Invalid date.");
+        }
+    }
+
+    public static T Keep<T>(string title, List<T> items, T current, Func<T, string> label)
+    {
+        Console.WriteLine($"\n{title} [{label(current)}]:");
+        for (var i = 0; i < items.Count; i++)
+            Console.WriteLine($"{i + 1}. {label(items[i])}");
+
+        while (true)
+        {
+            var text = Optional("Number");
+            if (text is null) return current;
+            if (int.TryParse(text, out var n) && n >= 1 && n <= items.Count) return items[n - 1];
+            Console.WriteLine("Invalid choice.");
+        }
+    }
 }
