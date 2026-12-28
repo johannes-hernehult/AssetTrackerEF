@@ -234,6 +234,104 @@ namespace AssetTrackerEF.Migrations
                     b.HasBaseType("AssetTrackerEF.Models.Assets.Asset");
 
                     b.HasDiscriminator().HasValue("ComputerAsset");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AssetTypeId = 1,
+                            BrandId = 1,
+                            ModelName = "ThinkPad X1",
+                            OfficeId = 3,
+                            PriceUsd = 1500m,
+                            PurchaseDate = new DateOnly(2026, 2, 1),
+                            SerialNumber = "SN-001",
+                            WarrantyExpiration = new DateOnly(2028, 2, 1)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AssetTypeId = 2,
+                            BrandId = 1,
+                            ModelName = "ThinkCentre M90",
+                            OfficeId = 4,
+                            PriceUsd = 1100m,
+                            PurchaseDate = new DateOnly(2024, 5, 10),
+                            SerialNumber = "SN-002",
+                            WarrantyExpiration = new DateOnly(2026, 5, 10)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AssetTypeId = 1,
+                            BrandId = 2,
+                            ModelName = "MacBook Pro",
+                            OfficeId = 4,
+                            PriceUsd = 2000m,
+                            PurchaseDate = new DateOnly(2024, 2, 15),
+                            SerialNumber = "SN-005",
+                            WarrantyExpiration = new DateOnly(2026, 2, 15)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AssetTypeId = 2,
+                            BrandId = 2,
+                            ModelName = "iMac",
+                            OfficeId = 1,
+                            PriceUsd = 1500m,
+                            PurchaseDate = new DateOnly(2025, 3, 1),
+                            SerialNumber = "SN-006",
+                            WarrantyExpiration = new DateOnly(2027, 3, 1)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AssetTypeId = 1,
+                            BrandId = 3,
+                            ModelName = "ZenBook 14",
+                            OfficeId = 1,
+                            PriceUsd = 1100m,
+                            PurchaseDate = new DateOnly(2024, 5, 10),
+                            SerialNumber = "SN-009",
+                            WarrantyExpiration = new DateOnly(2026, 5, 10)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AssetTypeId = 2,
+                            BrandId = 3,
+                            ModelName = "ROG Station",
+                            OfficeId = 2,
+                            PriceUsd = 2200m,
+                            PurchaseDate = new DateOnly(2026, 2, 1),
+                            SerialNumber = "SN-010",
+                            WarrantyExpiration = new DateOnly(2028, 2, 1)
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AssetTypeId = 1,
+                            BrandId = 4,
+                            ModelName = "Galaxy Book4",
+                            OfficeId = 2,
+                            PriceUsd = 1200m,
+                            PurchaseDate = new DateOnly(2025, 3, 1),
+                            SerialNumber = "SN-013",
+                            WarrantyExpiration = new DateOnly(2027, 3, 1)
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AssetTypeId = 2,
+                            BrandId = 4,
+                            ModelName = "Galaxy AIO",
+                            OfficeId = 3,
+                            PriceUsd = 1000m,
+                            PurchaseDate = new DateOnly(2024, 2, 15),
+                            SerialNumber = "SN-014",
+                            WarrantyExpiration = new DateOnly(2026, 2, 15)
+                        });
                 });
 
             modelBuilder.Entity("AssetTrackerEF.Models.Assets.MobileAsset", b =>
@@ -241,6 +339,104 @@ namespace AssetTrackerEF.Migrations
                     b.HasBaseType("AssetTrackerEF.Models.Assets.Asset");
 
                     b.HasDiscriminator().HasValue("MobileAsset");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 3,
+                            AssetTypeId = 3,
+                            BrandId = 1,
+                            ModelName = "ThinkPhone",
+                            OfficeId = 1,
+                            PriceUsd = 700m,
+                            PurchaseDate = new DateOnly(2026, 2, 1),
+                            SerialNumber = "SN-003",
+                            WarrantyExpiration = new DateOnly(2028, 2, 1)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AssetTypeId = 4,
+                            BrandId = 1,
+                            ModelName = "Tab P12",
+                            OfficeId = 2,
+                            PriceUsd = 400m,
+                            PurchaseDate = new DateOnly(2024, 5, 10),
+                            SerialNumber = "SN-004",
+                            WarrantyExpiration = new DateOnly(2026, 5, 10)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AssetTypeId = 3,
+                            BrandId = 2,
+                            ModelName = "iPhone 15",
+                            OfficeId = 2,
+                            PriceUsd = 900m,
+                            PurchaseDate = new DateOnly(2024, 2, 15),
+                            SerialNumber = "SN-007",
+                            WarrantyExpiration = new DateOnly(2026, 2, 15)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AssetTypeId = 4,
+                            BrandId = 2,
+                            ModelName = "iPad Air",
+                            OfficeId = 3,
+                            PriceUsd = 650m,
+                            PurchaseDate = new DateOnly(2025, 3, 1),
+                            SerialNumber = "SN-008",
+                            WarrantyExpiration = new DateOnly(2027, 3, 1)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AssetTypeId = 3,
+                            BrandId = 3,
+                            ModelName = "Zenfone 10",
+                            OfficeId = 3,
+                            PriceUsd = 700m,
+                            PurchaseDate = new DateOnly(2024, 5, 10),
+                            SerialNumber = "SN-011",
+                            WarrantyExpiration = new DateOnly(2026, 5, 10)
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AssetTypeId = 4,
+                            BrandId = 3,
+                            ModelName = "ZenPad",
+                            OfficeId = 4,
+                            PriceUsd = 300m,
+                            PurchaseDate = new DateOnly(2026, 2, 1),
+                            SerialNumber = "SN-012",
+                            WarrantyExpiration = new DateOnly(2028, 2, 1)
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AssetTypeId = 3,
+                            BrandId = 4,
+                            ModelName = "Galaxy S24",
+                            OfficeId = 4,
+                            PriceUsd = 850m,
+                            PurchaseDate = new DateOnly(2025, 3, 1),
+                            SerialNumber = "SN-015",
+                            WarrantyExpiration = new DateOnly(2027, 3, 1)
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AssetTypeId = 4,
+                            BrandId = 4,
+                            ModelName = "Galaxy Tab S9",
+                            OfficeId = 1,
+                            PriceUsd = 800m,
+                            PurchaseDate = new DateOnly(2024, 2, 15),
+                            SerialNumber = "SN-016",
+                            WarrantyExpiration = new DateOnly(2026, 2, 15)
+                        });
                 });
 
             modelBuilder.Entity("AssetTrackerEF.Models.Assets.OfficeAsset", b =>
