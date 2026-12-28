@@ -71,5 +71,9 @@ public class AppDbContext : DbContext
             new AssetType { Id = 2, Name = "Desktop", Category = AssetCategory.Computer },
             new AssetType { Id = 3, Name = "Phone", Category = AssetCategory.Mobile },
             new AssetType { Id = 4, Name = "Tablet", Category = AssetCategory.Mobile });
+
+        var assets = SeedData.Assets();
+        model.Entity<ComputerAsset>().HasData(assets.OfType<ComputerAsset>());
+        model.Entity<MobileAsset>().HasData(assets.OfType<MobileAsset>());
     }
 }
