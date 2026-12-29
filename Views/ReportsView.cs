@@ -42,5 +42,8 @@ public static class ReportsView
             var a = top[i];
             Screen.Row($"{a.Brand.Name,-22}{a.ModelName,-22}{a.Office.Name,-22}{CurrencyService.Format(a.PriceUsd, "USD"),14}", i);
         }
+
+        ExportView.Offer(
+            summaries.Select(s => new OfficeRow(s.Office.Name, s.Count, s.TotalUsd, Math.Round(CurrencyService.FromUsd(s.TotalUsd, s.Office.CurrencyCode), 2), s.Office.CurrencyCode)).ToList(), "office-report");
     }
 }

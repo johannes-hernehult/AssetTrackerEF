@@ -29,6 +29,7 @@ while (true)
             await ReportsView.ShowAsync(service);
             Screen.Pause();
         }
+        else if (choice == 6) await SearchView.ShowAsync(service);
     }
     catch (Exception ex)
     {
