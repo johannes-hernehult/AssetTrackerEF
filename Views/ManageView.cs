@@ -31,9 +31,13 @@ public static class ManageView
             Console.Clear();
             var items = await service.GetAllAsync();
 
-            Console.WriteLine($"{title}\n{"ID",-5}{"Name",-22}{"Assets",-8}");
-            foreach (var i in items)
-                Console.WriteLine($"{i.Id,-5}{i.Name,-22}{i.AssetCount,-8}{i.Info}");
+            Console.WriteLine(title);
+            Screen.Header($"{"ID",-5}{"Name",-22}{"Assets",-8}{"Category",-10}");
+            for (var n = 0; n < items.Count; n++)
+            {
+                var i = items[n];
+                Screen.Row($"{i.Id,-5}{i.Name,-22}{i.AssetCount,-8}{i.Info,-10}", n);
+            }
 
             var choice = Screen.Menu("back", "Add", "Rename", "Delete");
             if (choice == 0) return;
