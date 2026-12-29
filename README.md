@@ -2,19 +2,36 @@
 
 A .NET 10 console app for tracking company assets, using Entity Framework Core and SQL Server.
 
-## Features (Level 1)
+## Features
 
-- Add assets, with input validation
-- List all assets
+- Create, view, update and delete assets, with input validation
+- Assets grouped by category, then sorted by purchase date
+- Status colors based on a 3-year lifetime
+- Add, rename and delete brands and asset types (deleting is blocked while in use)
 - Computer, mobile and office assets through inheritance (one table with a discriminator)
-- Asset types, brands and offices stored as separate tables
+- Alternating row colors in tables
 - Seed data: 4 offices, 5 brands, 7 asset types and 28 assets
+
+## Asset status
+
+| Time left of the 3-year lifetime | Status |
+|---|---|
+| Under 3 months, or expired | Red |
+| 3 to under 6 months | Yellow |
+| 6 months or more | Normal |
+
+## Controls
+
+- Type a menu number and press Enter
+- `q` goes back, cancels the current action or exits from the main menu
+- When updating an asset, press Enter to keep the current value
 
 ## Requirements
 
 - .NET 10 SDK
 - Docker
 - EF Core CLI: `dotnet tool install --global dotnet-ef --version "10.*"`
+- A terminal with ANSI color support (colors are chosen for a dark background)
 
 ## Setup
 
@@ -47,12 +64,11 @@ A .NET 10 console app for tracking company assets, using Entity Framework Core a
 | `Models/Assets/` | `Asset` and its subclasses |
 | `Data/` | `AppDbContext`, `SeedData` |
 | `Migrations/` | EF Core migrations |
-| `Services/` | `AssetService` |
-| `Views/` | Menu, add and list views |
-| `Helpers/` | Input validation |
+| `Services/` | Asset, brand and type services, status calculation |
+| `Views/` | Menus and screens |
+| `Helpers/` | Input validation and screen formatting |
 
 ## Planned
 
-- **Level 2:** update, delete, sorting and status colors
 - **Level 3:** currency conversion (fixed rates) and reports
 - **Level 4:** search, filtering and export (TXT, CSV, JSON)
