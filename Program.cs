@@ -2,12 +2,15 @@
 using AssetTrackerEF.Services;
 using AssetTrackerEF.Views;
 
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
 var service = new AssetService();
 
 while (true)
 {
     Console.Clear();
-    var choice = Screen.Menu("exit", "Show all assets", "Manage assets", "Manage brands and types");
+    var choice = Screen.Menu("exit", "Show all assets", "Manage assets",
+        "Manage brands and types", "Offices", "Reports");
     if (choice == 0) break;
     Console.Clear();
 
@@ -20,6 +23,12 @@ while (true)
         }
         else if (choice == 2) await ManageAssetsView.ShowAsync(service);
         else if (choice == 3) await ManageView.ShowAsync();
+        else if (choice == 4) await OfficeView.ShowAsync(service);
+        else if (choice == 5)
+        {
+            await ReportsView.ShowAsync(service);
+            Screen.Pause();
+        }
     }
     catch (Exception ex)
     {
