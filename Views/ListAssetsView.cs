@@ -18,12 +18,7 @@ public static class ListAssetsView
             foreach (var a in group.OrderBy(a => a.PurchaseDate))
             {
                 var status = AssetStatusCalculator.Get(a.PurchaseDate);
-                ConsoleColor? color = status switch
-                {
-                    AssetStatus.Red => ConsoleColor.Red,
-                    AssetStatus.Yellow => ConsoleColor.Yellow,
-                    _ => null
-                };
+                var color = Screen.ColorFor(status);
 
                 var date = a.PurchaseDate.ToString("yyyy-MM-dd");
                 Screen.Row($"{a.Id,-5}{a.AssetType.Name,-22}{a.Brand.Name,-22}{a.ModelName,-22}{date,-13}{status,-8}",

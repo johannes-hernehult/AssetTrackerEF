@@ -1,5 +1,5 @@
 namespace AssetTrackerEF.Helpers;
-
+using AssetTrackerEF.Services;
 public static class Screen
 {
     // Returns the option number, 0 for back, -1 for invalid input
@@ -45,4 +45,11 @@ public static class Screen
         };
         Console.WriteLine($"{background}{foreground}{text}{Reset}");
     }
+
+    public static ConsoleColor? ColorFor(AssetStatus status) => status switch
+    {
+        AssetStatus.Red => ConsoleColor.Red,
+        AssetStatus.Yellow => ConsoleColor.Yellow,
+        _ => null
+    };
 }
