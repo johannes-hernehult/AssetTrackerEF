@@ -22,4 +22,27 @@ public static class Screen
         Console.Write($"\n{message} Press Enter to continue...");
         Console.ReadLine();
     }
+
+    private const string Reset = "\u001b[0m";
+
+    public static void Prompt(string text) =>
+        Console.Write($"\u001b[38;5;245m{text}{Reset}");
+
+    public static void Header(string text)
+    {
+        Console.WriteLine($"\u001b[1m{text}{Reset}");
+        Console.WriteLine(new string('─', text.Length));
+    }
+
+    public static void Row(string text, int index, ConsoleColor? color = null)
+    {
+        var background = index % 2 == 1 ? "\u001b[48;5;236m" : "";
+        var foreground = color switch
+        {
+            ConsoleColor.Red => "\u001b[91m",
+            ConsoleColor.Yellow => "\u001b[93m",
+            _ => ""
+        };
+        Console.WriteLine($"{background}{foreground}{text}{Reset}");
+    }
 }
