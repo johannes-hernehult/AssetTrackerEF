@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 
 namespace AssetTrackerEF.Services;
@@ -29,7 +30,8 @@ public static class ExportService
 
         Directory.CreateDirectory("exports");
         var path = Path.Combine("exports", $"{name}-{DateTime.Now:yyyyMMdd-HHmmss}.{extension}");
-        File.WriteAllText(path, content);
+        // Excel needs the UTF-8 BOM to read non-ASCII characters in CSV files.
+        File.WriteAllText(path, content, new UTF8Encoding(extension == "csv"));
         return Path.GetFullPath(path);
     }
 

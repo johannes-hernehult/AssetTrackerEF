@@ -22,9 +22,9 @@ public class AssetService
     public async Task<(List<AssetType> Types, List<Brand> Brands, List<Office> Offices)> GetOptionsAsync()
     {
         using var context = new AppDbContext();
-        return (await context.AssetTypes.ToListAsync(),
+        return (await context.AssetTypes.OrderBy(t => t.Id).ToListAsync(),
                 await context.Brands.OrderBy(b => b.Name).ToListAsync(),
-                await context.Offices.ToListAsync());
+                await context.Offices.OrderBy(o => o.Id).ToListAsync());
     }
 
     public async Task<bool> SerialExistsAsync(string serial, int excludeId = 0)
