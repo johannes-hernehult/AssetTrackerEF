@@ -85,6 +85,102 @@ Prices are stored in USD and converted when shown, using fixed example rates in 
 | `Views/` | Menus and screens |
 | `Helpers/` | Input validation and screen formatting |
 
+## Diagrams
+
+### UML class diagram (domain model)
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Asset {
+        <<abstract>>
+        +int Id
+        +string ModelName
+        +string SerialNumber
+        +DateOnly PurchaseDate
+        +decimal PriceUsd
+        +DateOnly WarrantyExpiration
+        +string? EmployeeName
+        +int BrandId
+        +int AssetTypeId
+        +int OfficeId
+    }
+    class ComputerAsset
+    class MobileAsset
+    class OfficeAsset
+    class Brand {
+        +int Id
+        +string Name
+        +List~Asset~ Assets
+    }
+    class AssetType {
+        +int Id
+        +string Name
+        +AssetCategory Category
+        +List~Asset~ Assets
+    }
+    class Office {
+        +int Id
+        +string Name
+        +string Country
+        +string CurrencyCode
+        +List~Asset~ Assets
+    }
+    class AssetCategory {
+        <<enumeration>>
+        Computer
+        Mobile
+        Office
+    }
+
+    Asset <|-- ComputerAsset
+    Asset <|-- MobileAsset
+    Asset <|-- OfficeAsset
+    Brand "1" -- "0..*" Asset : Brand
+    AssetType "1" -- "0..*" Asset : AssetType
+    Office "1" -- "0..*" Asset : Office
+    AssetType ..> AssetCategory
+```
+
+### Database diagram
+
+```mermaid
+erDiagram
+    Brands ||--o{ Assets : has
+    AssetTypes ||--o{ Assets : has
+    Offices ||--o{ Assets : has
+
+    Assets {
+        int Id PK
+        nvarchar ModelName
+        nvarchar SerialNumber UK
+        date PurchaseDate
+        decimal PriceUsd "18,2"
+        date WarrantyExpiration
+        nvarchar EmployeeName "nullable"
+        int BrandId FK
+        int AssetTypeId FK
+        int OfficeId FK
+        nvarchar Discriminator
+    }
+    Brands {
+        int Id PK
+        nvarchar Name UK
+    }
+    AssetTypes {
+        int Id PK
+        nvarchar Name UK
+        int Category "enum value"
+    }
+    Offices {
+        int Id PK
+        nvarchar Name
+        nvarchar Country
+        nvarchar CurrencyCode
+    }
+```
+
 ## Possible improvements
 
 - Pagination for large lists
