@@ -1,4 +1,5 @@
-﻿using AssetTrackerEF.Services;
+﻿using AssetTrackerEF.Helpers;
+using AssetTrackerEF.Services;
 using AssetTrackerEF.Views;
 
 var service = new AssetService();
@@ -6,26 +7,22 @@ var service = new AssetService();
 while (true)
 {
     Console.Clear();
-    Menu.Render();
-    var choice = Console.ReadLine();
-    if (choice == "4") break;
+    var choice = Screen.Menu("exit", "Show all assets", "Manage assets", "Manage brands and types");
+    if (choice == 0) break;
     Console.Clear();
 
     try
     {
-        switch (choice)
+        if (choice == 1)
         {
-            case "1": await ListAssetsView.ShowAsync(service); break;
-            case "2": await ManageAssetsView.ShowAsync(service); continue;
-            case "3": await ManageView.ShowAsync(); continue;
-            default: continue;
+            await ListAssetsView.ShowAsync(service);
+            Screen.Pause();
         }
+        else if (choice == 2) await ManageAssetsView.ShowAsync(service);
+        else if (choice == 3) await ManageView.ShowAsync();
     }
     catch (Exception ex)
     {
-        Console.WriteLine($"Error: {ex.Message}");
+        Screen.Pause($"Error: {ex.Message}");
     }
-
-    Console.WriteLine("\nPress any key to continue...");
-    Console.ReadKey(true);
 }

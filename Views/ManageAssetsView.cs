@@ -1,3 +1,4 @@
+using AssetTrackerEF.Helpers;
 using AssetTrackerEF.Services;
 
 namespace AssetTrackerEF.Views;
@@ -9,21 +10,19 @@ public static class ManageAssetsView
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("1. Add\n2. Update\n3. Delete\n4. Back");
-            var choice = Console.ReadLine();
-            if (choice == "4") return;
+            var choice = Screen.Menu("back", "Add", "Update", "Delete");
+            if (choice == 0) return;
+            if (choice == -1) continue;
             Console.Clear();
 
-            switch (choice)
+            try
             {
-                case "1": await AddAssetView.ShowAsync(service); break;
-                case "2": await UpdateAssetView.ShowAsync(service); break;
-                case "3": await DeleteAssetView.ShowAsync(service); break;
-                default: continue;
+                if (choice == 1) await AddAssetView.ShowAsync(service);
+                else if (choice == 2) await UpdateAssetView.ShowAsync(service);
+                else await DeleteAssetView.ShowAsync(service);
+                Screen.Pause();
             }
-
-            Console.WriteLine("\nPress any key to continue...");
-            Console.ReadKey(true);
+            catch (OperationCanceledException) { }
         }
     }
 }
