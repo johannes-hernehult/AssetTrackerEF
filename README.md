@@ -12,6 +12,9 @@ A .NET 10 console app for tracking company assets, using Entity Framework Core a
 - Alternating row colors in tables
 - Office view with prices in local currency and the office total
 - Reports: asset count and value per office, company total, assets near or past expiry, most expensive assets
+- Search by brand, model, office or purchase year
+- Filter to expired assets, computers or mobile devices
+- Export search results and the office report to TXT, CSV or JSON (saved in `exports/`)
 - Seed data: 4 offices, 5 brands, 7 asset types and 28 assets
 
 ## Asset status
@@ -77,11 +80,12 @@ Prices are stored in USD and converted when shown, using fixed example rates in 
 | `Models/Assets/` | `Asset` and its subclasses |
 | `Data/` | `AppDbContext`, `SeedData` |
 | `Migrations/` | EF Core migrations |
-| `Services/` | Asset, brand and type services, status calculation, currency conversion |
-| `Reports/` | Report queries |
+| `Services/` | Asset, brand and type services, status calculation, currency conversion, export |
+| `Reports/` | Report queries and export rows |
 | `Views/` | Menus and screens |
 | `Helpers/` | Input validation and screen formatting |
 
-## Planned
+## Possible improvements
 
-- **Level 4:** search, filtering and export (TXT, CSV, JSON)
+- Pagination for large lists
+- Logging
