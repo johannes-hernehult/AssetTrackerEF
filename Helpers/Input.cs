@@ -16,8 +16,10 @@ public static class Input
 
     public static string? Optional(string prompt)
     {
-        Console.Write($"{prompt}: ");
+        Console.Write($"{prompt} (q = cancel): ");
         var value = Console.ReadLine()?.Trim();
+        if (string.Equals(value, "q", StringComparison.OrdinalIgnoreCase))
+            throw new OperationCanceledException();
         return string.IsNullOrEmpty(value) ? null : value;
     }
 
