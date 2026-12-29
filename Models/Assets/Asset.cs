@@ -17,7 +17,7 @@ public abstract class Asset
     public int OfficeId { get; set; }
     public Office Office { get; set; } = null!;
 
-    protected Asset() { } // used by EF
+    protected Asset() { } // EF requires a parameterless constructor for materialization.
 
     protected Asset(string modelName, string serialNumber, DateOnly purchaseDate,
         decimal priceUsd, DateOnly warrantyExpiration,

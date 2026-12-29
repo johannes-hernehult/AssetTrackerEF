@@ -6,10 +6,10 @@ public static class SeedData
 {
     public static List<Asset> Assets()
     {
-        // Today these give Red, Yellow, Normal, Normal
+        // These dates produce Red, Yellow, Normal, and Normal status values today.
         DateOnly[] dates = [new(2024, 2, 15), new(2024, 5, 10), new(2025, 3, 1), new(2026, 2, 1)];
 
-        // TypeId: 1-2 computer, 3-4 mobile, 5-7 office
+        // Type IDs 1-2 are computers, 3-4 mobile, and 5-7 office.
         (string Model, int Brand, int Type, decimal Price)[] items =
         [
             ("ThinkPad X1", 1, 1, 1500), ("ThinkCentre M90", 1, 2, 1100),
@@ -34,10 +34,11 @@ public static class SeedData
         {
             var (model, brand, type, price) = items[i];
             var serial = $"SN-{i + 1:000}";
-            var date = dates[(2 * i + i / 4) % 4];
+            var date = dates[(2 * i + i / 4) % 4]; // Cycle dates across the four status samples.
             var warranty = date.AddYears(2);
-            var office = (i + i / 4) % 4 + 1;
+            var office = (i + i / 4) % 4 + 1; // Spread seeded assets across all four offices.
 
+            // The type ID determines which asset subclass EF stores.
             Asset asset = type switch
             {
                 <= 2 => new ComputerAsset(model, serial, date, price, warranty, brand, type, office),

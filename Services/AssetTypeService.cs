@@ -32,6 +32,7 @@ public class AssetTypeService : ILookupService
     public async Task RenameAsync(int id, string name)
     {
         using var context = new AppDbContext();
+        // ExecuteUpdate changes the database directly without loading or tracking the entity.
         await context.AssetTypes.Where(t => t.Id == id)
             .ExecuteUpdateAsync(s => s.SetProperty(t => t.Name, name));
     }
@@ -39,6 +40,7 @@ public class AssetTypeService : ILookupService
     public async Task DeleteAsync(int id)
     {
         using var context = new AppDbContext();
+        // ExecuteDelete removes matching rows directly without loading or tracking them.
         await context.AssetTypes.Where(t => t.Id == id).ExecuteDeleteAsync();
     }
 }

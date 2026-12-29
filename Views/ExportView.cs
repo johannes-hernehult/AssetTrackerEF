@@ -9,6 +9,7 @@ public static class ExportView
     {
         Console.WriteLine("\nExport?");
         var choice = Screen.Menu("skip", "TXT", "CSV", "JSON");
+        // 0 means skip; -1 means invalid input.
         if (choice < 1) return;
 
         string[] extensions = ["txt", "csv", "json"];

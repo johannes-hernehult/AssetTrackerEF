@@ -11,6 +11,7 @@ public class AssetService
     {
         using var context = new AppDbContext();
         return await context.Assets
+            // Navigation properties are not loaded by default, so include them for display.
             .Include(a => a.Brand)
             .Include(a => a.AssetType)
             .Include(a => a.Office)
@@ -55,6 +56,7 @@ public class AssetService
     public async Task AddAsync(AssetType type, string model, string serial, DateOnly purchased,
         decimal price, DateOnly warranty, int brandId, int officeId, string? employee)
     {
+        // Store the category-specific subclass so EF can use its discriminator.
         Asset asset = type.Category switch
         {
             AssetCategory.Computer => new ComputerAsset(model, serial, purchased, price, warranty, brandId, type.Id, officeId, employee),

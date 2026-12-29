@@ -36,6 +36,7 @@ public static class SearchView
         const StringComparison ignoreCase = StringComparison.OrdinalIgnoreCase;
         var today = DateOnly.FromDateTime(DateTime.Today);
 
+        // Build a predicate that is applied to the already-loaded asset list.
         switch (choice)
         {
             case 1:

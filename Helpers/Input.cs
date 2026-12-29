@@ -18,6 +18,7 @@ public static class Input
     {
         Console.Write($"{prompt} (q = cancel): ");
         var value = Console.ReadLine()?.Trim();
+        // q is a control input, not a normal field value.
         if (string.Equals(value, "q", StringComparison.OrdinalIgnoreCase))
             throw new OperationCanceledException();
         return string.IsNullOrEmpty(value) ? null : value;
@@ -102,6 +103,7 @@ public static class Input
         while (true)
         {
             var text = Optional("Number");
+            // Blank input keeps the current selection.
             if (text is null) return current;
             if (int.TryParse(text, out var n) && n >= 1 && n <= items.Count) return items[n - 1];
             Console.WriteLine("Invalid choice.");

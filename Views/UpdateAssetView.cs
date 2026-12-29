@@ -38,6 +38,7 @@ public static class UpdateAssetView
         while (asset.WarrantyExpiration < asset.PurchaseDate)
             asset.WarrantyExpiration = Input.Date("Can't be before purchase. Warranty expires");
 
+        // "-" is a control value that clears the optional employee field.
         var employee = Input.Optional($"Employee [{asset.EmployeeName}] ('-' to clear)");
         if (employee is not null) asset.EmployeeName = employee == "-" ? null : employee;
 

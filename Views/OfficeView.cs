@@ -36,6 +36,7 @@ public static class OfficeView
                     i, Screen.ColorFor(status));
             }
 
+            // Convert the summed USD total once, then format it in the office currency.
             var total = CurrencyService.FromUsd(assets.Sum(a => a.PriceUsd), code);
             Console.WriteLine($"\nTotal office value: {CurrencyService.Format(total, code)}");
             Screen.Pause();

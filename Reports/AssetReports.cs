@@ -11,11 +11,13 @@ public static class AssetReports
     public static List<OfficeSummary> PerOffice(List<Office> offices, List<Asset> assets) =>
         offices.Select(o =>
         {
+            // Filter per office because the report needs count and USD total together.
             var own = assets.Where(a => a.OfficeId == o.Id).ToList();
             return new OfficeSummary(o, own.Count, own.Sum(a => a.PriceUsd));
         }).ToList();
 
     public static List<Asset> NearExpiry(List<Asset> assets) =>
+        // Non-normal status means less than six months remain or the lifecycle has expired.
         assets.Where(a => AssetStatusCalculator.Get(a.PurchaseDate) != AssetStatus.Normal)
             .OrderBy(a => a.PurchaseDate).ToList();
 

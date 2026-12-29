@@ -2,7 +2,7 @@ namespace AssetTrackerEF.Models.Assets;
 
 public class OfficeAsset : Asset
 {
-    private OfficeAsset() { }
+    private OfficeAsset() { } // EF uses this constructor when reading from the database.
 
     public OfficeAsset(
         string modelName,

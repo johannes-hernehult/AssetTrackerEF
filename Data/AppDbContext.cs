@@ -24,36 +24,36 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder model)
     {
-        // Inheritance
+        // TPH inheritance uses one Assets table with a discriminator for each subclass.
         model.Entity<ComputerAsset>();
         model.Entity<MobileAsset>();
         model.Entity<OfficeAsset>();
 
         model.Entity<Asset>(asset =>
         {
-            asset.Property(a => a.PriceUsd).HasPrecision(18, 2);
+            asset.Property(a => a.PriceUsd).HasPrecision(18, 2); // Store USD with two decimal places.
             asset.HasIndex(a => a.SerialNumber).IsUnique();
 
             asset.HasOne(a => a.Brand)
                 .WithMany(b => b.Assets)
                 .HasForeignKey(a => a.BrandId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict); // Prevent deleting a referenced brand.
 
             asset.HasOne(a => a.AssetType)
                 .WithMany(t => t.Assets)
                 .HasForeignKey(a => a.AssetTypeId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict); // Prevent deleting a referenced asset type.
 
             asset.HasOne(a => a.Office)
                 .WithMany(o => o.Assets)
                 .HasForeignKey(a => a.OfficeId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict); // Prevent deleting a referenced office.
         });
 
         model.Entity<Brand>().HasIndex(b => b.Name).IsUnique();
         model.Entity<AssetType>().HasIndex(t => t.Name).IsUnique();
 
-        // Seed data
+        // Seed rows are inserted by migrations, not by normal application startup.
         model.Entity<Office>().HasData(
             new Office { Id = 1, Name = "Sweden Office", Country = "Sweden", CurrencyCode = "SEK" },
             new Office { Id = 2, Name = "USA Office", Country = "USA", CurrencyCode = "USD" },

@@ -25,7 +25,7 @@ public static class ReportsView
 
         Console.WriteLine("\nNear or past expiry\n");
         Screen.Header($"{"Brand",-22}{"Model",-22}{"Office",-22}{"Expires",-12}");
-        var expiring = AssetReports.NearExpiry(assets);
+        var expiring = AssetReports.NearExpiry(assets); // Includes yellow/red statuses and past expiry.
         for (var i = 0; i < expiring.Count; i++)
         {
             var a = expiring[i];

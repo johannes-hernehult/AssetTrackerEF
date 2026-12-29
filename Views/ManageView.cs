@@ -19,6 +19,7 @@ public static class ManageView
             if (choice == 1) await ManageAsync("Brands", brands, brands.AddAsync);
             if (choice == 2)
                 await ManageAsync("Asset types", types, name =>
+                    // The add delegate asks for a category before creating the type.
                     types.AddAsync(name, Input.Choose("Category",
                         Enum.GetValues<AssetCategory>().ToList(), c => c.ToString())));
         }
@@ -63,7 +64,7 @@ public static class ManageView
                 var name = Input.Text("Name");
                 if (name.Length > 20) Screen.Pause("Max 20 characters.");
                 else if (await service.NameExistsAsync(name, item?.Id ?? 0)) Screen.Pause("Name already exists.");
-                else if (item is null) await add(name);
+                else if (item is null) await add(name); // Add delegate handles brand/type-specific creation.
                 else await service.RenameAsync(item.Id, name);
             }
             catch (OperationCanceledException)

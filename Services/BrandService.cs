@@ -30,6 +30,7 @@ public class BrandService : ILookupService
     public async Task RenameAsync(int id, string name)
     {
         using var context = new AppDbContext();
+        // ExecuteUpdate changes the database directly without loading or tracking the entity.
         await context.Brands.Where(b => b.Id == id)
             .ExecuteUpdateAsync(s => s.SetProperty(b => b.Name, name));
     }
@@ -37,6 +38,7 @@ public class BrandService : ILookupService
     public async Task DeleteAsync(int id)
     {
         using var context = new AppDbContext();
+        // ExecuteDelete removes matching rows directly without loading or tracking them.
         await context.Brands.Where(b => b.Id == id).ExecuteDeleteAsync();
     }
 }

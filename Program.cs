@@ -2,7 +2,7 @@
 using AssetTrackerEF.Services;
 using AssetTrackerEF.Views;
 
-Console.OutputEncoding = System.Text.Encoding.UTF8;
+Console.OutputEncoding = System.Text.Encoding.UTF8; // Supports currency symbols and other Unicode output.
 
 var service = new AssetService();
 
@@ -31,7 +31,7 @@ while (true)
         }
         else if (choice == 6) await SearchView.ShowAsync(service);
     }
-    catch (Exception ex)
+    catch (Exception ex) // Keep the console app running after a database or input error.
     {
         Screen.Pause($"Error: {ex.Message}");
     }

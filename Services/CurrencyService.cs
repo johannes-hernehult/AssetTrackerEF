@@ -4,7 +4,7 @@ namespace AssetTrackerEF.Services;
 
 public static class CurrencyService
 {
-    // Units of local currency per 1 USD
+    // Fixed sample rates: units of local currency per 1 USD.
     private static readonly Dictionary<string, (decimal Rate, string Symbol)> Currencies = new()
     {
         ["USD"] = (1m, "$"),

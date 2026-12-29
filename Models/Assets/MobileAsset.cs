@@ -2,7 +2,7 @@ namespace AssetTrackerEF.Models.Assets;
 
 public class MobileAsset : Asset
 {
-    private MobileAsset() { }
+    private MobileAsset() { } // EF uses this constructor when reading from the database.
 
     public MobileAsset(
         string modelName,

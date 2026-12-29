@@ -2,7 +2,7 @@ namespace AssetTrackerEF.Helpers;
 using AssetTrackerEF.Services;
 public static class Screen
 {
-    // Returns the option number, 0 for back, -1 for invalid input
+    // Menu returns the option number, 0 for back, or -1 for invalid input.
     public static int Menu(string back, params string[] options)
     {
         Console.WriteLine();
@@ -23,7 +23,7 @@ public static class Screen
         Console.ReadLine();
     }
 
-    private const string Reset = "\u001b[0m";
+    private const string Reset = "\u001b[0m"; // ANSI reset sequence for terminal colors.
 
     public static void Prompt(string text) =>
         Console.Write($"\u001b[38;5;245m{text}{Reset}");
@@ -36,7 +36,8 @@ public static class Screen
 
     public static void Row(string text, int index, ConsoleColor? color = null)
     {
-        var background = index % 2 == 1 ? "\u001b[48;5;236m" : "";
+        var background = index % 2 == 1 ? "\u001b[48;5;236m" : ""; // Alternate row shading.
+        // ANSI foreground codes provide status colors in supported terminals.
         var foreground = color switch
         {
             ConsoleColor.Red => "\u001b[91m",
