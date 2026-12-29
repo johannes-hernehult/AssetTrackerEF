@@ -1,5 +1,6 @@
 using AssetTrackerEF.Helpers;
 using AssetTrackerEF.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace AssetTrackerEF.Views;
 
@@ -42,7 +43,14 @@ public static class UpdateAssetView
         var employee = Input.Optional($"Employee [{asset.EmployeeName}] ('-' to clear)");
         if (employee is not null) asset.EmployeeName = employee == "-" ? null : employee;
 
-        await service.UpdateAsync(asset);
-        Console.WriteLine("Asset updated.");
+        try
+        {
+            await service.UpdateAsync(asset);
+            Console.WriteLine("Asset updated.");
+        }
+        catch (DbUpdateException ex)
+        {
+            Console.WriteLine($"Could not save: {ex.InnerException?.Message ?? ex.Message}");
+        }
     }
 }

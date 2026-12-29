@@ -1,4 +1,4 @@
-﻿using AssetTrackerEF.Helpers;
+using AssetTrackerEF.Helpers;
 using AssetTrackerEF.Services;
 using AssetTrackerEF.Views;
 
@@ -10,7 +10,7 @@ while (true)
 {
     Console.Clear();
     var choice = Screen.Menu("exit", "Show all assets", "Manage assets",
-        "Manage brands and types", "Offices", "Reports");
+        "Manage brands and types", "Offices", "Reports", "Search");
     if (choice == 0) break;
     Console.Clear();
 
