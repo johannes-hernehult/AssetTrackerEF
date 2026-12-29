@@ -17,19 +17,24 @@ public static class Input
     public static string? Optional(string prompt)
     {
         Console.Write($"{prompt} (q = cancel): ");
-        var value = Console.ReadLine()?.Trim();
-        // q is a control input, not a normal field value.
-        if (string.Equals(value, "q", StringComparison.OrdinalIgnoreCase))
+        var line = Console.ReadLine();
+        // null means input has ended. q is a control input, not a normal field value.
+        if (line is null || string.Equals(line.Trim(), "q", StringComparison.OrdinalIgnoreCase))
             throw new OperationCanceledException();
-        return string.IsNullOrEmpty(value) ? null : value;
+        var value = line.Trim();
+        return value.Length == 0 ? null : value;
     }
+
+    // Only digits and a decimal point, so "999,50" is rejected instead of read as 99950.
+    private static bool TryPrice(string text, out decimal value) =>
+        decimal.TryParse(text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out value)
+        && value >= 0.01m && value <= 1_000_000;
 
     public static decimal Price(string prompt)
     {
         while (true)
         {
-            if (decimal.TryParse(Text(prompt), NumberStyles.Number, CultureInfo.InvariantCulture, out var value)
-                && value > 0 && value <= 1_000_000) return value;
+            if (TryPrice(Text(prompt), out var value)) return value;
             Console.WriteLine("Enter a price from 0.01 to 1000000, e.g. 999.50");
         }
     }
@@ -76,9 +81,8 @@ public static class Input
         {
             var text = Optional($"{prompt} [{current.ToString("0.##", CultureInfo.InvariantCulture)}]");
             if (text is null) return current;
-            if (decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var value)
-                && value > 0 && value <= 1_000_000) return value;
-            Console.WriteLine("Invalid price.");
+            if (TryPrice(text, out var value)) return value;
+            Console.WriteLine("Invalid price. Use . for decimals, e.g. 999.50");
         }
     }
 

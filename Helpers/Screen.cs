@@ -12,7 +12,7 @@ public static class Screen
         Console.Write($"\nChoose 1-{options.Length} and press Enter (q = {back}): ");
         var input = Console.ReadLine()?.Trim().ToLower();
 
-        if (input == "q") return 0;
+        if (input is null or "q") return 0; // null means input has ended.
         return int.TryParse(input, out var number) && number >= 1 && number <= options.Length
             ? number : -1;
     }
