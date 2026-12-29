@@ -10,6 +10,8 @@ A .NET 10 console app for tracking company assets, using Entity Framework Core a
 - Add, rename and delete brands and asset types (deleting is blocked while in use)
 - Computer, mobile and office assets through inheritance (one table with a discriminator)
 - Alternating row colors in tables
+- Office view with prices in local currency and the office total
+- Reports: asset count and value per office, company total, assets near or past expiry, most expensive assets
 - Seed data: 4 offices, 5 brands, 7 asset types and 28 assets
 
 ## Asset status
@@ -19,6 +21,17 @@ A .NET 10 console app for tracking company assets, using Entity Framework Core a
 | Under 3 months, or expired | Red |
 | 3 to under 6 months | Yellow |
 | 6 months or more | Normal |
+
+## Currencies
+
+Prices are stored in USD and converted when shown, using fixed example rates in `CurrencyService`.
+
+| Office | Currency | Per 1 USD |
+|---|---|---|
+| Sweden | SEK | 9.50 |
+| USA | USD | 1 |
+| Germany | EUR | 0.86 |
+| Turkey | TRY | 42 |
 
 ## Controls
 
@@ -64,11 +77,11 @@ A .NET 10 console app for tracking company assets, using Entity Framework Core a
 | `Models/Assets/` | `Asset` and its subclasses |
 | `Data/` | `AppDbContext`, `SeedData` |
 | `Migrations/` | EF Core migrations |
-| `Services/` | Asset, brand and type services, status calculation |
+| `Services/` | Asset, brand and type services, status calculation, currency conversion |
+| `Reports/` | Report queries |
 | `Views/` | Menus and screens |
 | `Helpers/` | Input validation and screen formatting |
 
 ## Planned
 
-- **Level 3:** currency conversion (fixed rates) and reports
 - **Level 4:** search, filtering and export (TXT, CSV, JSON)
