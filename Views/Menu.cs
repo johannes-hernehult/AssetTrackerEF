@@ -4,10 +4,9 @@ public static class Menu
 {
     public static void Render()
     {
-        Console.WriteLine("1. Add Asset");
-        Console.WriteLine("2. Show All Assets");
-        Console.WriteLine("3. Update Asset");
-        Console.WriteLine("4. Delete Asset");
-        Console.WriteLine("5. Exit");
+        Console.WriteLine("1. Show all assets");
+        Console.WriteLine("2. Manage assets");
+        Console.WriteLine("3. Manage brands and types");
+        Console.WriteLine("4. Exit");
     }
 }

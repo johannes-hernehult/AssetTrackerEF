@@ -8,18 +8,17 @@ while (true)
     Console.Clear();
     Menu.Render();
     var choice = Console.ReadLine();
-    if (choice == "5") break;
+    if (choice == "4") break;
     Console.Clear();
 
     try
     {
         switch (choice)
         {
-            case "1": await AddAssetView.ShowAsync(service); break;
-            case "2": await ListAssetsView.ShowAsync(service); break;
-            case "3": await UpdateAssetView.ShowAsync(service); break;
-            case "4": await DeleteAssetView.ShowAsync(service); break;
-            default: Console.WriteLine("Invalid choice."); break;
+            case "1": await ListAssetsView.ShowAsync(service); break;
+            case "2": await ManageAssetsView.ShowAsync(service); continue;
+            case "3": await ManageView.ShowAsync(); continue;
+            default: continue;
         }
     }
     catch (Exception ex)

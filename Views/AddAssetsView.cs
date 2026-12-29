@@ -9,6 +9,12 @@ public static class AddAssetView
     public static async Task ShowAsync(AssetService service)
     {
         var (types, brands, offices) = await service.GetOptionsAsync();
+        
+        if (types.Count == 0 || brands.Count == 0)
+        {
+            Console.WriteLine("Add a brand and an asset type first.");
+            return;
+        }
 
         var type = Input.Choose("Type", types, t => t.Name);
         var brand = Input.Choose("Brand", brands, b => b.Name);
